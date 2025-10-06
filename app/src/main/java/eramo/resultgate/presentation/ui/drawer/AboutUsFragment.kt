@@ -8,8 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
-import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+//import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+//import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 import dagger.hilt.android.AndroidEntryPoint
 import eramo.resultgate.R
 import eramo.resultgate.databinding.FragmentAboutUsBinding
@@ -77,7 +77,7 @@ class AboutUsFragment : Fragment(R.layout.fragment_about_us) {
 
                         youtubeUrl?.let {
                             videoId = getYoutubeUrlId(it).toString()
-                            setupVideo()
+                          //  setupVideo()
                         }
                     }
 
@@ -96,20 +96,20 @@ class AboutUsFragment : Fragment(R.layout.fragment_about_us) {
         }
     }
 
-    private fun setupVideo() {
-        binding.apply {
-            lifecycle.addObserver(FAboutUsYoutubeView)
-            FAboutUsYoutubeView.addYouTubePlayerListener(object :
-                AbstractYouTubePlayerListener() {
-                override fun onReady(youTubePlayer: YouTubePlayer) {
-                    super.onReady(youTubePlayer)
-                    onVideoId(youTubePlayer, videoId)
-                    youTubePlayer.loadVideo(videoId, 0f)
-                    youTubePlayer.play()
-                }
-            })
-        }
-    }
+//    private fun setupVideo() {
+//        binding.apply {
+//            lifecycle.addObserver(FAboutUsYoutubeView)
+//            FAboutUsYoutubeView.addYouTubePlayerListener(object :
+//                AbstractYouTubePlayerListener() {
+//                override fun onReady(youTubePlayer: YouTubePlayer) {
+//                    super.onReady(youTubePlayer)
+//                    onVideoId(youTubePlayer, videoId)
+//                    youTubePlayer.loadVideo(videoId, 0f)
+//                    youTubePlayer.play()
+//                }
+//            })
+//        }
+//    }
 
 
     private fun handleLoadingCancellation() {

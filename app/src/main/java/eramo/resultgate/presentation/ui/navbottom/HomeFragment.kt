@@ -38,13 +38,10 @@ import eramo.resultgate.R
 import eramo.resultgate.data.local.entity.MyFavouriteEntity
 import eramo.resultgate.data.remote.dto.home.HomeBestCategoriesResponse
 import eramo.resultgate.data.remote.dto.home.HomeBootomSectionsResponse
-import eramo.resultgate.data.remote.dto.home.HomePageSliderResponse
 import eramo.resultgate.databinding.FragmentHomeBinding
 import eramo.resultgate.domain.model.OffersModel
 import eramo.resultgate.domain.model.home.HomeBrandsModel
 import eramo.resultgate.domain.model.products.MyProductModel
-import eramo.resultgate.presentation.adapters.BannerSliderAdapter
-import eramo.resultgate.presentation.adapters.OffersSliderAdapter
 import eramo.resultgate.presentation.adapters.recycleview.horizontal.FeaturedAdapter
 import eramo.resultgate.presentation.adapters.recycleview.horizontal.HomeBrandsAdapter
 import eramo.resultgate.presentation.adapters.recycleview.horizontal.PagerSliderAdapter
@@ -88,7 +85,7 @@ import kotlin.math.abs
 class HomeFragment : Fragment(R.layout.fragment_home),
     ProductAdapter.OnItemClickListener,
     DealAdapter.OnItemClickListener,
-    BannerSliderAdapter.OnItemClickListener,
+   // BannerSliderAdapter.OnItemClickListener,
     FeaturedAdapter.OnItemClickListener,
     RvHomeRecentCategoriesAdapter.OnItemClickListener,
     HomeBrandsAdapter.OnItemClickListener,
@@ -106,11 +103,11 @@ class HomeFragment : Fragment(R.layout.fragment_home),
     @Inject
     lateinit var dealAdapter: DealAdapter
 
-    @Inject
-    lateinit var bannerSliderAdapter: BannerSliderAdapter
+//    @Inject
+//    lateinit var bannerSliderAdapter: BannerSliderAdapter
 
-    @Inject
-    lateinit var offersSliderAdapter: OffersSliderAdapter
+//    @Inject
+//    lateinit var offersSliderAdapter: OffersSliderAdapter
 
 //    @Inject
 //    lateinit var categoryAdapter: CategoryAdapter
@@ -184,7 +181,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
 
         dealAdapter.setListener(this)
         productAdapter.setListener(this)
-        bannerSliderAdapter.setListener(this)
+        //bannerSliderAdapter.setListener(this)
         brandsAdapter.setListener(this)
         featuredAdapter.setListener(this)
         rvHomeRecentCategoriesAdapter.setListener(this)
@@ -611,12 +608,12 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     is UiState.Success -> {
                         binding.root.isRefreshing = false
                         LoadingDialog.dismissDialog()
-                        offersSliderAdapter.renewItems(state.data!!)
+                    //    offersSliderAdapter.renewItems(state.data!!)
                         binding.apply {
-                            val sliderAdapter =
-                                PagerSliderAdapter(vpSliderImages, state.data.toMutableList())
-                            sliderAdapter.setListener(this@HomeFragment)
-                            vpSliderImages.adapter = sliderAdapter
+//                            val sliderAdapter =
+//                                PagerSliderAdapter(vpSliderImages, state.data?.toMutableList() ?:  emptyList())
+//                            sliderAdapter.setListener(this@HomeFragment)
+                          //  vpSliderImages.adapter = sliderAdapter
                         }
                     }
 
@@ -1330,9 +1327,9 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     is UiState.Success -> {
                         binding.root.isRefreshing = false
                         LoadingDialog.dismissDialog()
-                        bannerSliderAdapter.renewItems(state.data?.data!!)
-                        binding.FHomeSliderTop.setSliderAdapter(bannerSliderAdapter)
-                        binding.FHomeSliderTop.startAutoCycle()
+//                        bannerSliderAdapter.renewItems(state.data?.data!!)
+//                        binding.FHomeSliderTop.setSliderAdapter(bannerSliderAdapter)
+//                        binding.FHomeSliderTop.startAutoCycle()
                     }
 
                     is UiState.Error -> {
@@ -1745,10 +1742,10 @@ class HomeFragment : Fragment(R.layout.fragment_home),
         }
     }
 
-    override fun onBannerClick(model: HomePageSliderResponse.Data?) {
-        val i = Intent(Intent.ACTION_VIEW, Uri.parse(model?.link))
-        startActivity(i)
-    }
+//    override fun onBannerClick(model: HomePageSliderResponse.Data?) {
+//        val i = Intent(Intent.ACTION_VIEW, Uri.parse(model?.link))
+//        startActivity(i)
+//    }
 
     override fun onBrandClick(model: HomeBrandsModel) {
         findNavController().navigate(R.id.allCategoryFragment, AllCategoryFragmentArgs(model.id.toString()).toBundle())
@@ -1784,7 +1781,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1836,7 +1833,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1867,7 +1864,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1896,7 +1893,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1927,7 +1924,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1957,7 +1954,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag =  model.new,
                     profitPercent = model.profitPercent
                 )
             )
@@ -1988,7 +1985,7 @@ class HomeFragment : Fragment(R.layout.fragment_home),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )

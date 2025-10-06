@@ -623,7 +623,7 @@ class ShopFragment : Fragment(R.layout.fragment_shop),
                     modelNumber = "",
                     price = model.realPrice!!.toFloat(),
                     fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new,
+                    newFlag = model.new,
                     profitPercent = model.profitPercent
                 )
             )

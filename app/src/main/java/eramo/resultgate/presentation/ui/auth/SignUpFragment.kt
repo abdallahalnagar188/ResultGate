@@ -24,7 +24,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.github.dhaval2404.imagepicker.ImagePicker
-import com.theartofdev.edmodo.cropper.CropImage
+//import com.theartofdev.edmodo.cropper.CropImage
 import dagger.hilt.android.AndroidEntryPoint
 import eramo.resultgate.R
 import eramo.resultgate.databinding.FragmentSignupBinding
@@ -65,20 +65,20 @@ class SignUpFragment : Fragment(R.layout.fragment_signup), View.OnClickListener 
     private var gender = ""
     private var vendorType = ""
 
-    private val activityResultContract = object : ActivityResultContract<Any, Uri?>() {
-        override fun createIntent(context: Context, input: Any): Intent {
-            return CropImage.activity()
-                .setAspectRatio(1, 1)
-                .setCropMenuCropButtonTitle(getString(R.string.select))
-                .getIntent(requireActivity())
-        }
-
-        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
-            if (resultCode == AppCompatActivity.RESULT_OK)
-                return CropImage.getActivityResult(intent).uri
-            return Uri.parse("")
-        }
-    }
+//    private val activityResultContract = object : ActivityResultContract<Any, Uri?>() {
+//        override fun createIntent(context: Context, input: Any): Intent {
+//            return CropImage.activity()
+//                .setAspectRatio(1, 1)
+//                .setCropMenuCropButtonTitle(getString(R.string.select))
+//                .getIntent(requireActivity())
+//        }
+//
+//        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
+//            if (resultCode == AppCompatActivity.RESULT_OK)
+//                return CropImage.getActivityResult(intent).uri
+//            return Uri.parse("")
+//        }
+//    }
 
     private val startForProfileImageResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
@@ -117,14 +117,14 @@ class SignUpFragment : Fragment(R.layout.fragment_signup), View.OnClickListener 
         setupGenderRadioGroup()
         setupVendorTypeRadioGroup()
 
-        activityResultLauncher = registerForActivityResult(activityResultContract) {
-            it?.let { uri ->
-                profileUri = uri
-                if (it.toString().isNotEmpty()) {
-                    binding.ivProfile.setImageURI(it)
-                }
-            }
-        }
+//        activityResultLauncher = registerForActivityResult(activityResultContract) {
+//            it?.let { uri ->
+//                profileUri = uri
+//                if (it.toString().isNotEmpty()) {
+//                    binding.ivProfile.setImageURI(it)
+//                }
+//            }
+//        }
         val adapter = ArrayAdapter.createFromResource(
             requireContext(),
             R.array.type_array,

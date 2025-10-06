@@ -13,10 +13,10 @@ data class AllImagesDto(
     @SerializedName("created") var created: String? = null,
     @SerializedName("user_id") var userId: String? = null,
     @SerializedName("alt") var alt: String? = null
-) : Parcelable{
+) : Parcelable {
     fun toAllImagesEntity(): AllImagesEntity {
         return AllImagesEntity(
-            imgId = imgId,
+            imgId = imgId ?: "",  // Changed: Provide default empty string if null
             productIdFk = productIdFk,
             image = image,
             created = created,

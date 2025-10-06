@@ -138,7 +138,7 @@ class ProductDetailsFragment : Fragment(R.layout.fragment_product_details),
                         modelNumber = productModel.data?.get(0)?.modelNumber,
                         price = productModel.data?.get(0)?.realPrice!!.toFloat(),
                         fakePrice = productModel.data?.get(0)?.fakePrice!!.toFloat(),
-                        isNew = productModel.data?.get(0)?.new,
+                        newFlag = productModel.data?.get(0)?.new,
                         profitPercent = productModel.data?.get(0)?.profitPercent
                     )
                     viewModel.addRemoveItemWishlistDB(myFavouriteEntity)

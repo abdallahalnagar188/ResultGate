@@ -31,15 +31,15 @@
             android:textSize="@dimen/_16ssp" />
     </androidx.appcompat.widget.Toolbar>
 
-    <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
-        android:id="@+id/FAboutUs_youtubeView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/FAboutUs_toolbar"
-        app:showFullScreenButton="true"
-        android:descendantFocusability="blocksDescendants"/>
+<!--    <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView-->
+<!--        android:id="@+id/FAboutUs_youtubeView"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/FAboutUs_toolbar"-->
+<!--        app:showFullScreenButton="true"-->
+<!--        android:descendantFocusability="blocksDescendants"/>-->
 
     <TextView
         android:id="@+id/tvAboutUs"

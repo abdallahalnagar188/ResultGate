@@ -438,7 +438,7 @@ class SearchFragment : Fragment(R.layout.fragment_search),
                 MyFavouriteEntity(
                     productId = model.id, productName = model.title, categoryName = model.category?.title, imageUrl = model.primaryImageUrl,
                     modelNumber = "", price = model.realPrice!!.toFloat(), fakePrice = model.fakePrice!!.toFloat(),
-                    isNew = model.new, profitPercent = model.profitPercent
+                    newFlag = model.new, profitPercent = model.profitPercent
                 )
             )
         }

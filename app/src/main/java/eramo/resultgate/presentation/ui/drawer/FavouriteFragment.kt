@@ -123,7 +123,7 @@ class FavouriteFragment : Fragment(R.layout.fragment_favourite),
                             list.add(
                                 MyProductModel(
                                     i.productId,i.productName,i.fakePrice!!.toDouble(),i.price!!.toDouble(),-1,
-                                    i.imageUrl,"",-1,"",1,i.isNew,i.imageUrl,i.profitPercent,i.price.toString(),
+                                    i.imageUrl,"",-1,"",1,i.newFlag,i.imageUrl,i.profitPercent,i.price.toString(),
                                     -1,MyProductModel.Category(-1,i.categoryName,"","","")
                                 )
                             )
@@ -209,7 +209,7 @@ class FavouriteFragment : Fragment(R.layout.fragment_favourite),
             viewModel.addRemoveItemWishlistDB(MyFavouriteEntity(
                 productId = model.id, productName = model.title, categoryName = model.category?.title, imageUrl = model.primaryImageUrl,
                 modelNumber = "", price = model.realPrice!!.toFloat(), fakePrice = model.fakePrice!!.toFloat(),
-                isNew = model.new, profitPercent = model.profitPercent
+                newFlag = 0, profitPercent = model.profitPercent
             ))
         }else{
             viewModel.addRemoveItemWishlist(model.id.toString())

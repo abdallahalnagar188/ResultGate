@@ -218,12 +218,14 @@ class LoginFragment : Fragment(R.layout.fragment_login), View.OnClickListener {
    fun prepareCart():String{
        val cart = arrayListOf<String>()
        for(item in cartList ){
-           cart.add(createAddToCartJsonObject(
-               productId =  item.productId!! ,
-               quantity =  item.productQty!!,
-               detailsId = getDetailsId(item.colorId!!, item.sizeId!!),
-               vendorId = item.vendorId!!.toInt()
-           ))
+           item.vendorId?.toInt()?.let {
+               createAddToCartJsonObject(
+                   productId =  item.productId!! ,
+                   quantity =  item.productQty!!,
+                   detailsId = getDetailsId(item.colorId!!, item.sizeId!!),
+                   vendorId = it
+               )
+           }?.let { cart.add(it) }
 
        }
 

@@ -31,7 +31,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
-import com.theartofdev.edmodo.cropper.CropImage
+//import com.theartofdev.edmodo.cropper.CropImage
 import dagger.hilt.android.AndroidEntryPoint
 import eramo.resultgate.R
 import eramo.resultgate.databinding.FragmentEditPersonalDetailsBinding
@@ -85,20 +85,20 @@ class EditPersonalDetailsFragment : Fragment(R.layout.fragment_edit_personal_det
             }
         }
 
-    val activityResultContract = object : ActivityResultContract<Any, Uri?>() {
-        override fun createIntent(context: Context, input: Any): Intent {
-            return CropImage.activity()
-                .setAspectRatio(1, 1)
-                .setCropMenuCropButtonTitle(getString(R.string.select))
-                .getIntent(requireActivity())
-        }
-
-        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
-            if (resultCode == AppCompatActivity.RESULT_OK)
-                return CropImage.getActivityResult(intent).uri
-            return Uri.parse("")
-        }
-    }
+//    val activityResultContract = object : ActivityResultContract<Any, Uri?>() {
+//        override fun createIntent(context: Context, input: Any): Intent {
+//            return CropImage.activity()
+//                .setAspectRatio(1, 1)
+//                .setCropMenuCropButtonTitle(getString(R.string.select))
+//                .getIntent(requireActivity())
+//        }
+//
+//        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
+//            if (resultCode == AppCompatActivity.RESULT_OK)
+//                return CropImage.getActivityResult(intent).uri
+//            return Uri.parse("")
+//        }
+//    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -117,13 +117,13 @@ class EditPersonalDetailsFragment : Fragment(R.layout.fragment_edit_personal_det
 
 //        requestStoragePermission()
 
-        val activityResultLauncher = registerForActivityResult(activityResultContract) {
-            it?.let { uri ->
-                imageUri = uri
-                if (it.toString().isNotEmpty())
-                    binding.FEditPersonalProfile.setImageURI(it)
-            }
-        }
+//        val activityResultLauncher = registerForActivityResult(activityResultContract) {
+//            it?.let { uri ->
+//                imageUri = uri
+//                if (it.toString().isNotEmpty())
+//                    binding.FEditPersonalProfile.setImageURI(it)
+//            }
+//        }
 
 
         binding.apply {
